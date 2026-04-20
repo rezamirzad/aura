@@ -15,6 +15,18 @@ export interface FAQItem {
   a: string;
 }
 
+// NEW: Define the structure for About and Sectors to satisfy the compiler
+export interface AboutContent {
+  title: string;
+  text: string;
+  mission: string;
+}
+
+export interface Sector {
+  name: string;
+  icon: string;
+}
+
 export interface TranslationContent {
   nav: {
     products: string;
@@ -27,9 +39,10 @@ export interface TranslationContent {
   stats: { label: string; value: string }[];
   products: { title: string; items: Product[] };
   services: { title: string; list: Service[] };
-  sectors: { title: string; list: { name: string; icon: string }[] };
+  sectors: { title: string; list: Sector[] }; // Added this
   process: { title: string; steps: { label: string; desc: string }[] };
   logistics: { title: string; text: string };
+  about: AboutContent; // Added this (This is what caused the Vercel error)
   faq: { title: string; items: FAQItem[] };
   contact: {
     title: string;
@@ -136,6 +149,12 @@ export const translations: Record<Language, TranslationContent> = {
         },
       ],
     },
+    about: {
+      title: "The Firm",
+      text: "Aura Systems was established to provide a physical foundation for the digital world.",
+      mission:
+        "We believe that software is only as powerful as the hardware it inhabits. Our mission is to push the boundaries of material science to support the next era of AI.",
+    },
     logistics: {
       title: "Global Supply Chain",
       text: "Our facilities in Lyon and San Jose are ISO 9001 certified, ensuring project continuity regardless of geopolitical shifts.",
@@ -165,7 +184,7 @@ export const translations: Record<Language, TranslationContent> = {
       title: "Inquiry",
       cta: "Initialize Technical Brief",
       office: "San Francisco / Paris / Tokyo",
-      availability: "Engineering intake available for Q4 2026.",
+      availability: "Engineering team available for Q4 2026 intake.",
       email: "solutions@aurasystems.com",
     },
     rights: "© 2026 Aura Systems. ISO Certified Hardware Manufacturer.",
@@ -217,7 +236,7 @@ export const translations: Record<Language, TranslationContent> = {
       title: "Capacités de Base",
       list: [
         {
-          title: "Co-Design",
+          title: "Co-Conception Matériel-Logiciel",
           detail: "Optimisation simultanée du noyau et du silicium.",
         },
         {
@@ -259,6 +278,12 @@ export const translations: Record<Language, TranslationContent> = {
           desc: "Logistique mondiale et support ingénierie terrain.",
         },
       ],
+    },
+    about: {
+      title: "L'Agence",
+      text: "Aura Systems a été créée pour fournir une fondation physique au monde numérique.",
+      mission:
+        "Notre mission est de repousser les limites de la science des matériaux pour soutenir la prochaine ère de l'IA.",
     },
     logistics: {
       title: "Chaîne Logistique",

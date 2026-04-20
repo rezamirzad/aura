@@ -12,6 +12,7 @@ import Process from "./components/Process";
 import Logistics from "./components/Logistics";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
+import About from "./components/About";
 import Footer from "./components/Footer";
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
         <Logistics t={t} />
         <FAQ t={t} />
         <Contact t={t} />
+        <About t={t} /> {/* Ensure About is here if you want it displayed */}
       </main>
       <Footer t={t} />
     </div>
